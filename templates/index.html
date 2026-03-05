@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            background-color: #007BFF; /* Blue background */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+        }
+
+        input, select {
+            width: 80%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #003f7f;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 8px;
+            background-color: #f2f2f2;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="calculator-box">
+        <h2>Web Calculator</h2>
+
+        <form method="POST">
+            <!-- First Number -->
+            <input type="number" step="any" name="num1" placeholder="Enter first number" required>
+
+            <!-- Operator -->
+            <select name="operation" required>
+                <option value="">Select Operator</option>
+                <option value="add">+</option>
+                <option value="sub">-</option>
+                <option value="mul">*</option>
+                <option value="div">/</option>
+            </select>
+
+            <!-- Second Number -->
+            <input type="number" step="any" name="num2" placeholder="Enter second number" required>
+
+            <!-- Execute Button -->
+            <button type="submit">Calculate</button>
+
+            <!-- Result Box -->
+            {% if result is not none %}
+                <div class="result-box">
+                    Result: {{ result }}
+                </div>
+            {% endif %}
+
+        </form>
+    </div>
+
+</body>
+</html>
